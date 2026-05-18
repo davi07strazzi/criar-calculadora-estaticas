@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 { text-align: center; color: #333; }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #5a67d8; }
+    .resultado {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    .erro {
+      color: #d32f2f;
+      background: #ffebee;
+    }
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🧮 Calculadora Python + MySQL</h1>
+    
+    <form method="POST">
+      <input type="number" name="num1" step="any" placeholder="Primeiro número" required>
+      
+      <select name="operador" required>
+        <option value="">Selecione a operação</option>
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
+      </select>
+      
+      <input type="number" name="num2" step="any" placeholder="Segundo número" required>
+      
+      <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado is not none %}
+      <div class="resultado">
+        {{ conta }} = {{ resultado }}
+      </div>
+    {% endif %}
+
+    {% if erro %}
+      <div class="resultado erro">
+        {{ erro }}
+      </div>
+    {% endif %}
+
+    <a href="/estatisticas">📊 Ver Estatísticas das Operações</a>
+  </div>
+
+</body>
+</html>
